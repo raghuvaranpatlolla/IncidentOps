@@ -70,7 +70,7 @@ main { max-width: 1550px; margin: auto; padding: clamp(22px,3vw,40px); }
 .text-link { display: inline-flex; align-items: center; gap: 5px; color: #a4bfff; font-weight: 650; font-size: .85rem; }
 .text-link:hover, .row-title:hover { text-decoration: underline; }
 .back { margin-bottom: 15px; }
-.table-scroll { overflow: auto; }
+.table-scroll { position: relative; overflow: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: .82rem; }
 th { background: #19243a; color: #aebdd6; font-size: .7rem; letter-spacing: .055em; text-transform: uppercase; }
 td, th { padding: 11px 14px; white-space: nowrap; }
