@@ -334,9 +334,45 @@ Auth endpoints are rate-limited (30 attempts / 15 min). Register/login validator
 
 ## 15. Screenshots
 
-![IncidentOps dashboard — seeded counts, charts, and recent incidents](docs/screenshots/dashboard.png)
+### Login page
 
-![IncidentOps mobile incident list](docs/screenshots/mobile-incidents.png)
+![Login page](docs/screenshots/LoginPage.png)
+
+### User registration
+
+![User registration](docs/screenshots/RegistrationPage.png)
+
+### Application dashboard
+
+![Application dashboard](docs/screenshots/dashboard.png)
+
+### Incident listing
+
+![Incident listing](docs/screenshots/AllIncidents.png)
+
+### Create incident form
+
+![Create incident form](docs/screenshots/CreatIncident.png)
+
+### Incident details
+
+![Incident details](docs/screenshots/IncidentDetails.png)
+
+### Incident history
+
+![Incident history](docs/screenshots/IncidentHistory.png)
+
+### Activity history
+
+![Activity history](docs/screenshots/ActivityHistory.png)
+
+### Analytics dashboard
+
+![Analytics dashboard](docs/screenshots/AnalyticsDashboard.png)
+
+### Mobile responsive view
+
+![Mobile responsive view](docs/screenshots/mobile-incidents.png)
 
 ## 16. Automated testing and verified results
 
