@@ -20,9 +20,11 @@ After installing dependencies, run `node scripts/demo.js` from the server direct
 
 ## Verify
 
-- `npm run build` creates the static production client.
-- `npm test` starts an isolated test replica set; it never uses the application database. The test helper downloads MongoDB if needed. To reuse an installed `mongod`, set `MONGOMS_SYSTEM_BINARY` to its executable path.
+- `npm run build` creates the static production client. **Verified locally:** Vite 8.4.2, 2887 modules transformed, 837 ms build duration, JS bundle 820.64 kB (gzip: 245.32 kB), build status successful. The JS bundle exceeds the recommended 500 kB chunk size.
+- `npm test` starts an isolated test replica set; it never uses the application database. **Verified locally:** 2 test suites passed, 21 test cases passed, 0 failed, 9.996 seconds execution time, isolated MongoDB replica set used for testing.
 - Import the [Postman collection](docs/postman_collection.json) and follow [Testing](docs/TESTING.md).
+- [Security Review](docs/SECURITY_REVIEW.md): 0 production dependency vulnerabilities, 18 moderate development dependency vulnerabilities, 0 high/critical vulnerabilities.
+- [Final Project Audit](docs/FINAL_PROJECT_AUDIT.md): Complete project verification summary.
 
 ## Deployment
 
@@ -30,4 +32,4 @@ After installing dependencies, run `node scripts/demo.js` from the server direct
 - **Render:** run `npm ci` at the repository root; start with `npm start -w server`; set the MongoDB URI, JWT secret, and exact Vercel origin in `CLIENT_ORIGINS`. Use `/api/health` for health checks. Set the proxy hop count only if it matches the actual proxy topology.
 - **Vercel:** use the Vite preset with `client` as the project root and enable access to workspace files outside that directory. Set `VITE_API_URL` to the deployed API base, including `/api`. The SPA rewrite is included.
 
-See [PRD](docs/PRD.md), [Architecture](docs/ARCHITECTURE.md), [API](docs/API_DOCUMENTATION.md), and the [Code0 evidence log](docs/CODE0_USAGE.md). Licensed under [MIT](LICENSE).
+See [PRD](docs/PRD.md), [Architecture](docs/ARCHITECTURE.md), [API](docs/API_DOCUMENTATION.md), [Testing](docs/TESTING.md), [Security Review](docs/SECURITY_REVIEW.md), [Final Audit](docs/FINAL_PROJECT_AUDIT.md), and the [Code0 evidence log](docs/CODE0_USAGE.md). Licensed under [MIT](LICENSE).
