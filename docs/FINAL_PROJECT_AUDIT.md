@@ -1,78 +1,52 @@
-# Final Project Audit
+# Final Assessment Compliance Report
 
-## Project
+Frigga Cloud — Software Developer Intern technical assessment. Deadline context: 14 December 2026, 10:51 AM IST. This report classifies evidence honestly; no marks are invented.
 
-IncidentOps 1.0 — MERN incident and bug tracking application for the Frigga Cloud Software Developer Intern technical assessment.
+## Classification key
 
-- **Developer:** Raghuvaran Patlolla
-- **GitHub:** https://github.com/raghuvaranpatlolla/IncidentOps
-- **Development note:** the initial application was developed using Codex; Code0 was subsequently used for review, debugging, and testing (see [Code0 Usage Evidence](CODE0_USAGE.md)).
+- **Completed and verified** — executed/observed in this review or supplied with reproducible results.
+- **Completed but independently unverified** — done and documented, but evidenced only by the developer's recorded checks.
+- **Partially completed** — core delivered; stated gaps remain.
+- **Pending** — not yet done by anyone.
+- **Optional** — nice-to-have beyond the criteria.
 
-## Backend Automated Testing — Independently Verified
+## Criteria checklist
 
-- Test suites: **3 passed out of 3**
-- Test cases: **25 passed out of 25** (21 original + 4 JWT rejection tests added during the RBAC review)
-- Failed tests: **0**
-- Pass rate: **100%**
-- Execution time: **8.967 seconds**
-- Database: isolated in-memory MongoDB replica set used for all tests
-- Additional coverage: expired token, malformed token, incorrect signing secret, and unsigned (`alg: none`) token are each rejected with 401
+| Criterion (weight) | Status | Evidence |
+| --- | --- | --- |
+| **Technical skills & implementation (25%)** | Completed and verified | MERN app inspected end-to-end (Task 1): React 19/Vite SPA, Express 5 layering routes→services→models, Mongoose schemas/indexes, transactions. Build succeeds (Vite 8.4.2, 2887 modules). |
+| **Code quality & maintainability (20%)** | Completed and verified | Layered server, reusable UI components/hooks, central validators/errors. One known cleanup: Mongoose `new` deprecation (documented, non-blocking). |
+| **Problem-solving abilities (15%)** | Completed and verified | Governed lifecycle + ownership rules, race-free counter allocation, session revocation design, replica-set requirement handled (dev docs + memory-server tests), Vite 8 `manualChunks` breakage resolved. |
+| **AI tool usage (15%)** | Completed and verified | Four genuine Code0 activities documented with prompts, findings, accepted/rejected outcomes, and per-activity verification status (`docs/CODE0_USAGE.md`). Codex authorship disclosed; unverified Activity-1 suggestions explicitly not credited. |
+| **Application functionality & testing (10%)** | Completed and verified (automated) / unverified (manual UI) | Automated: 3/3 suites, 25/25 tests passed this session (AI-executed, isolated replica set; 8.646 s) — matches developer-supplied 8.967 s/25-25. Manual browser checks (TC-20, cross-role UI, Postman run) remain **documented but independently unverified** — see TESTING.md. |
+| **GitHub repository & documentation (10%)** | Completed (local) / Pending (publish) | Remote correct (`github.com/raghuvaranpatlolla/IncidentOps`), `main`, HEAD `44fbcef`, docs+screenshots+LICENSE tracked, no `.env` ever committed, repo returns HTTP 200. Final doc updates are **uncommitted** in the working tree — publish commands supplied in the submission report. |
+| **Independent understanding (5%)** | Completed but independently unverified | `docs/INTERVIEW_PREPARATION.md` written from the actual implementation. Understanding can only be evidenced by the developer in interview — not self-certified here. |
 
-## Frontend Production Build — Independently Verified
+## Requirement-level status
 
-- Vite version: **8.4.2** (Node requirement: `^20.19.0 || >=22.12.0`)
-- Build status: **Successful**
-- Modules transformed: **2887**
-- Build duration: **837 ms**
-- JavaScript bundle: **820.64 kB**
-- Gzip JavaScript size: **245.32 kB**
-- Previous `manualChunks` configuration error resolved (block removed from `client/vite.config.js`; default code splitting used)
+| Requirement | Status |
+| --- | --- |
+| Auth (register/login/logout/session restore) | Completed and verified (tests TC-01–TC-05, session test, token-rejection tests) |
+| RBAC & ownership enforcement | Completed and verified (TC-09, TC-11, TC-13, TC-16; user-management test) |
+| Incident CRUD + lifecycle + assignment + delete | Completed and verified (TC-06…TC-16 automated) |
+| Comments & activity history | Completed and verified (TC-13/TC-14; activity query IXSCAN) |
+| Search/filter/sort/pagination | Completed and verified functionally (TC-12); performance shape verified read-only (COLLSCAN/SORT confirmed) — production-scale optimisation **Partially completed** (pending dataset measurement) |
+| Dashboard & analytics | Completed and verified (TC-17; `$facet` pipelines executed read-only) |
+| User management | Completed and verified (automated revocation test) |
+| Validation & error handling | Completed and verified (validators + central handler; TC-02/07/18/19) |
+| Production build | Completed and verified (this session: built in 1.22 s; figures match supplied evidence) |
+| Security audit | Completed and verified (0 prod vulns; 18 moderate dev-only; 0 high/critical) — this session |
+| MongoDB performance verification | Completed and verified at demo scale (read-only `explain()`); production-scale **Pending** |
+| Browser/manual E2E (TC-20, cross-role UI) | Completed but independently unverified (recorded checks; no automation available) |
+| Interview preparation | Completed (document created) |
+| Commit & push final docs | **Pending** (by instruction: not auto-committed) |
+| Optional: deployment URL, bundle optimisation, text search | Optional — explicitly not claimed |
 
-## Security Audit — Independently Verified
+## Confirmed defects vs improvements
 
-- Production dependency vulnerabilities: **0**
-- Development dependency vulnerabilities: **18 moderate**
-- High severity vulnerabilities: **0**
-- Critical severity vulnerabilities: **0**
+- **Confirmed defects:** none found that break required functionality. (The one startup blocker historically — missing/short `JWT_SECRET` — is handled by the server's own gate and documented setup.)
+- **Improvements (documented, not defects):** `_id` tiebreaker indexes; text/prefix search strategy; keyset pagination; paginated comments/activity; dashboard caching; bundle splitting; Mongoose deprecation cleanup; login timing equalisation (minor).
 
-Security implementation highlights: bcrypt password hashing (cost 12, `select: false`), HS256-only JWT verification with server-side re-validation of `isActive` and `tokenVersion` on every request, admin-gated assignment/deletion/user-management routes, service-layer ownership checks inside transactions, `express-validator` input validation, Helmet/CORS/rate-limiting, and a startup `JWT_SECRET` length gate. See [Security Review](SECURITY_REVIEW.md).
+## Bottom line
 
-## RBAC Verification Summary
-
-- Public registration ignores any supplied role and always creates a Developer.
-- Incident assignment and deletion are Admin-only.
-- User listing, role changes, and activation changes are Admin-only; admins cannot change their own access.
-- Deactivated users and revoked tokens (`tokenVersion` mismatch after logout/role/status change) are rejected with 401.
-- Incident detail edits require the reporter or an Admin; status changes require the assignee or an Admin.
-- Four automated JWT rejection tests close the previously untested expired/malformed-token coverage gap.
-
-## Known Limitations — Verified
-
-- JavaScript bundle (820.64 kB) exceeds the recommended 500 kB chunk size.
-- Development dependencies have 18 moderate security advisories (0 production, 0 high/critical).
-- Mongoose deprecation warning (`new` option → `returnDocument: 'after'`) during tests.
-- MongoDB test binary version mismatch warning unless `MONGOMS_SYSTEM_BINARY` is set locally.
-
-## Manual Browser Checks — Documented (Unverified in Final Audit)
-
-These were recorded during development and are **not** re-verified claims of this audit:
-
-- Chromium desktop dashboard renders seeded counts/charts at 1440 px.
-- TC-20 responsive check at 390 px: navigation, filtering, and creation without horizontal overflow.
-- Cross-role flow at 820 px: admin comment/assignment; developer status update and activity timeline.
-- Postman collection JSON validated; no interactive run recorded.
-
-## Architecture Summary
-
-React SPA → Axios (sessionStorage JWT) → Express REST API → Mongoose → MongoDB replica set (transaction-required).
-
-- Routes delegate to services; models define schemas and indexes.
-- JWT auth with server-side user verification; `tokenVersion` revocation on logout and role/status change.
-- Incident service enforces ownership/role checks, lifecycle transitions, and atomic counter allocation.
-- Dashboard/analytics use aggregation facets; data refreshes on navigation/mutation (no sockets).
-
-## Release Readiness
-
-Domain logic, auth, validation, and transaction boundaries are consistent. Client and server build and test successfully under the verified configurations above.
-
-Outstanding items are limitations, not blockers: bundle-size optimisation, development-dependency updates, the Mongoose deprecation warning, and test binary version alignment. Deployment documentation and manual checks are provided for reviewer use; no live deployment URL is claimed.
+All mandatory functional criteria are implemented and the automated evidence (tests, build, audit, read-only DB plans) is reproducible. Remaining items before submission are administrative: commit/push the final documentation, and optionally upgrade the recorded manual browser checks by re-running them. Nothing in this report claims marks — the assessor applies the rubric.

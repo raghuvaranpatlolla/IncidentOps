@@ -11,7 +11,7 @@
 | **Repository** | <https://github.com/raghuvaranpatlolla/IncidentOps> |
 | **Version** | 1.0 |
 
-> The initial application was developed using **Codex**. **Code0** was subsequently used for a full-stack code quality review, Vite production-build debugging, and an RBAC security review with automated JWT rejection testing. See [AI-assisted development](#19-ai-assisted-development-using-code0) and [`docs/CODE0_USAGE.md`](docs/CODE0_USAGE.md).
+> The initial application was developed using **Codex**. **Code0** was subsequently used for a full-stack code quality review, Vite production-build debugging, an RBAC security review with automated JWT rejection testing, and a MongoDB performance review. See [AI-assisted development](#19-ai-assisted-development-using-code0) and [`docs/CODE0_USAGE.md`](docs/CODE0_USAGE.md).
 
 ## Table of Contents
 
@@ -34,7 +34,7 @@
 17. [Production build](#17-production-build-results)
 18. [Security](#18-security-implementation-and-audit-results)
 19. [Code0 experience](#19-ai-assisted-development-using-code0)
-20. [Code0 activities](#20-three-code0-development-activities)
+20. [Code0 activities](#20-four-code0-development-activities)
 21. [Limitations & roadmap](#21-known-limitations-and-future-enhancements)
 22. [Developer & license](#22-developer-information-and-license)
 
@@ -406,18 +406,19 @@ The 18 moderate advisories are development-only tooling; no high/critical findin
 The initial IncidentOps application was built with **Codex**. **Code0** (in VS Code) was then used as an engineering partner for review, debugging, and test hardening:
 
 - **What worked well:** reading the whole repository before acting; producing a plan with verification steps for the build fix; writing targeted regression tests (JWT rejection) rather than changing working authorization logic; reconciling claims against git evidence.
-- **Limitations encountered:** one early review session proposed source edits that were not retained — the evidence log now records that honestly instead of crediting unverified changes. Counts in the log were corrected from inconsistent values to the three activities actually evidenced.
+- **Limitations encountered:** one early review session proposed source edits that were not retained — the evidence log now records that honestly instead of crediting unverified changes. Counts in the log were corrected from inconsistent values to the four activities actually evidenced.
 - **Principle applied:** never fabricate results. Every number in this README is either (a) supplied as independently verified, or (b) labelled as documented/unverified (e.g., manual browser checks, Postman import).
 
 Full prompt-by-prompt evidence: [`docs/CODE0_USAGE.md`](docs/CODE0_USAGE.md).
 
-## 20. Three Code0 development activities
+## 20. Four Code0 development activities
 
 | # | Activity | Outcome |
 | --- | --- | --- |
 | 1 | **Full-stack code quality review** — architecture, separation of concerns, components, validation, error handling, queries | Review completed; codebase confirmed well-layered. Proposed source edits from that session were **not retained** (verified via git), so the activity is credited as review-only — see evidence log. |
 | 2 | **Vite production build debugging** — Vite 8.4.2 rejected the object-based `manualChunks` config | Removed the incompatible block, preserved React/Tailwind plugins and the `/api` proxy; build verified successful (2887 modules, 837 ms). |
 | 3 | **RBAC security review + JWT rejection tests** — all seven access-control requirements audited | No bypass found; no authorization logic changed. Added 4 token-rejection tests (expired/malformed/wrong-secret/unsigned → 401), closing a coverage gap. Suite: 3/3 suites, 25/25 tests. |
+| 4 | **MongoDB performance review** — schemas, indexes, aggregations, search, pagination, transactions | Static audit plus read-only `explain()` verification on the 6-incident local replica set: exact lookup `EXPRESS_IXSCAN`, status filter `IXSCAN`, substring search `COLLSCAN`, list sorts `SORT`+`COLLSCAN` (missing `_id` tiebreaker). No code changed; recommendations pending scale measurement. |
 
 ## 21. Known limitations and future enhancements
 

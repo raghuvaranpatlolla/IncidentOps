@@ -17,7 +17,7 @@ npm test
 - Test cases: **25 passed out of 25** (20 API workflow tests + 1 JWT unit test + 4 JWT rejection tests)
 - Failed tests: **0**
 - Pass rate: **100%**
-- Execution time: **8.967 seconds**
+- Execution time: **8.967 seconds** (developer-supplied); re-run this session (AI-executed): **8.646 seconds**, same 25/25 result, isolated replica set with system mongod 8.0.9 (the "Possible version conflict: SystemBinary 8.0.9 vs Requested 8.3.16 — Using SystemBinary!" warning printed, confirming `MONGOMS_SYSTEM_BINARY` does not suppress it)
 - Database: isolated in-memory MongoDB replica set used for all tests
 
 The four JWT rejection tests (added during the RBAC security review) verify that the authentication middleware returns **401** for an expired token, a malformed token, a token signed with an incorrect secret, and an unsigned (`alg: none`) token.
@@ -31,7 +31,7 @@ The four JWT rejection tests (added during the RBAC security review) verify that
 - JavaScript bundle: **820.64 kB**
 - Gzip JavaScript size: **245.32 kB**
 
-The previously incompatible object-based `manualChunks` configuration was removed from `client/vite.config.js`; Vite's default code splitting is used. The bundle still exceeds the recommended 500 kB chunk-size guidance.
+The previously incompatible object-based `manualChunks` configuration was removed from `client/vite.config.js`; Vite's default code splitting is used. The bundle still exceeds the recommended 500 kB chunk-size guidance. (Re-verified this session: build successful, 2887 modules, identical asset sizes; duration 1.22 s on this machine vs. the supplied 837 ms — hardware variance, same output.)
 
 ### Security audit
 
